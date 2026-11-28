@@ -587,3 +587,42 @@ def surface_deviation(o, ref, n=60000, seed=1, exclude=None):
     return dict(samples=len(d), mean_abs=round(float(a.mean()), 3), p50=round(float(np.percentile(a, 50)), 3),
                 p95=round(float(np.percentile(a, 95)), 3), p99=round(float(np.percentile(a, 99)), 3),
                 max_out=round(float(d.max()), 3), max_in=round(float(-d.min()), 3))
+
+
+def overlay_render(path, view, objs, ref, size=900, pad=1.06, line=(0.95, 0.15, 0.1)):
+    """Orthographic Workbench render of objs from a named view, with the silhouette outline of `ref` drawn over it
+    in red (ray-cast on the render's own pixel grid, so the two line up exactly). Returns the pixel size (mm)."""
+    from mathutils.bvhtree import BVHTree
+    P = np.vstack([np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in list(objs) + [ref]])
+    lo, hi = P.min(0), P.max(0)
+    center = (lo + hi) / 2
+    d, up = VIEWS[view]
+    d = Vector(d).normalized(); up = Vector(up)
+    right = up.cross(d).normalized(); upv = d.cross(right).normalized()
+    C = P - center
+    extent = 2 * max(np.abs(C @ np.array(right)).max(), np.abs(C @ np.array(upv)).max()) * pad
+    render(path, view, objs, size=size, ortho_pad=1.0, center=center, extent=extent)
+    s = extent / size
+    bvh = BVHTree.FromObject(ref, bpy.context.evaluated_depsgraph_get())
+    M = np.zeros((size, size), bool)                       # rows from the bottom (Blender image order)
+    c = Vector(center)
+    for r in range(size):
+        vv = (r + 0.5 - size / 2) * s
+        for k in range(size):
+            uu = (k + 0.5 - size / 2) * s
+            p = c + right * uu + upv * vv + d * 300.0
+            M[r, k] = bvh.ray_cast(p, -d, 600.0)[0] is not None
+    er = M & np.roll(M, 1, 0) & np.roll(M, -1, 0) & np.roll(M, 1, 1) & np.roll(M, -1, 1)
+    edge = M & ~er
+    edge = edge | np.roll(edge, 1, 0) | np.roll(edge, 1, 1)
+    img = bpy.data.images.load(path, check_existing=False)
+    px = np.empty(size * size * 4, np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(size, size, 4)
+    px[edge, :3] = line
+    img.pixels.foreach_set(px.ravel())
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    bpy.data.images.remove(img)
+    return s

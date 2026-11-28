@@ -1,0 +1,66 @@
+{
+ "silhouettes": [
+  {
+   "view": "top",
+   "iou": 0.9871,
+   "ours_only_mm2": 59.3,
+   "ref_only_mm2": 72.4,
+   "ours_mm2": 10137.4,
+   "ref_mm2": 10150.6,
+   "px_mm": 0.25
+  },
+  {
+   "view": "side",
+   "iou": 0.9785,
+   "ours_only_mm2": 39.2,
+   "ref_only_mm2": 72.9,
+   "ours_mm2": 5131.4,
+   "ref_mm2": 5165.0,
+   "px_mm": 0.25
+  },
+  {
+   "view": "front",
+   "iou": 0.9919,
+   "ours_only_mm2": 21.4,
+   "ref_only_mm2": 8.6,
+   "ours_mm2": 3703.1,
+   "ref_mm2": 3690.4,
+   "px_mm": 0.25
+  }
+ ],
+ "screenshots": [
+  "/home/etanpong/mouse-shell/shell/blender/out/step7_overlay_top.png",
+  "/home/etanpong/mouse-shell/shell/blender/out/step7_overlay_side.png",
+  "/home/etanpong/mouse-shell/shell/blender/out/step7_overlay_front.png"
+ ],
+ "difference_regions": {
+  "side": {
+   "reference wheel + small button (removed)": {
+    "ref_only_mm2": 53.1,
+    "ours_only_mm2": 0.0
+   },
+   "skirt band z < 9 (straight skirt)": {
+    "ref_only_mm2": 0.6,
+    "ours_only_mm2": 37.9
+   },
+   "nose / rear rounding (convex edges >= 3 mm)": {
+    "ref_only_mm2": 2.7,
+    "ours_only_mm2": 0.9
+   },
+   "elsewhere": {
+    "ref_only_mm2": 16.6,
+    "ours_only_mm2": 0.4
+   }
+  },
+  "top": {
+   "skirt envelope (straight skirt)": {
+    "ref_only_mm2": 72.4,
+    "ours_only_mm2": 59.3
+   },
+   "elsewhere": {
+    "ref_only_mm2": 0.0,
+    "ours_only_mm2": 0.0
+   }
+  }
+ }
+}
