@@ -1,0 +1,108 @@
+{
+ "spine": {
+  "rim_half_width": 9.6,
+  "spine_half_width": 10.4,
+  "key_inner_edge": 11.0,
+  "spine_front_y": 34.95,
+  "socket_d": 6.0
+ },
+ "keys": {
+  "R": {
+   "x_range": [
+    0.3,
+    30.0
+   ],
+   "y_range": [
+    7.65,
+    68.24
+   ],
+   "switch_SW_R1_under_key": true
+  },
+  "L": {
+   "x_range": [
+    -30.0,
+    -0.3
+   ],
+   "y_range": [
+    7.65,
+    68.2
+   ],
+   "switch_SW_L1_under_key": true
+  }
+ },
+ "sockets": {
+  "SW_L1": {
+   "socket_z0": 32.746,
+   "plunger_length": 15.45
+  },
+  "SW_R1": {
+   "socket_z0": 33.43,
+   "plunger_length": 16.13
+  }
+ },
+ "front_posts": {
+  "H1": {
+   "post_top_z": 22.78
+  },
+  "H2": {
+   "post_top_z": 24.192
+  }
+ },
+ "wheel_slot": {
+  "x": [
+   -4.6,
+   4.6
+  ],
+  "y": [
+   11.35,
+   29.2
+  ]
+ },
+ "top": {
+  "faces": 1445856,
+  "verts": 744313,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "shells": 1,
+  "euler": -10,
+  "volume_mm3": 28470.26,
+  "watertight": true,
+  "dropped_degenerate_shells": [],
+  "bbox": [
+   [
+    -44.879,
+    -66.618,
+    6.0
+   ],
+   [
+    45.775,
+    72.254,
+    49.66
+   ]
+  ]
+ },
+ "base": {
+  "faces": 116983,
+  "verts": 76602,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "shells": 1,
+  "euler": -6,
+  "volume_mm3": 19041.19,
+  "watertight": true,
+  "dropped_degenerate_shells": [],
+  "bbox": [
+   [
+    -44.952,
+    -61.316,
+    -0.0
+   ],
+   [
+    45.847,
+    71.992,
+    14.0
+   ]
+  ]
+ },
+ "time_s": 264.6
+}
