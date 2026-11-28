@@ -12,7 +12,7 @@ reference (`ref_placed`), with Blender's geometry-node SDF grid nodes (OpenVDB l
      the wheel);
   5. opening (OPEN_R): embossed marks; every convex edge (bowl rim included) rounded to >= OPEN_R; then a light
      SDF mean filter (residual dips over the closed seams);
-  6. bottom cut at z = 0 (plane bisect, flat floor face).
+  6. bottom cut at z = 0 (slab subtracted in the SDF) and its outer edge rounded to BOTTOM_R.
 """
 import sys
 sys.path.insert(0, "/home/etanpong/mouse-shell/shell/blender")
@@ -32,11 +32,13 @@ BAND = 18
 CLOSE_R = 3.0          # fills seams / lettering / texture (grooves up to 6 mm wide); concave creases >= 3 mm
 MEAN_W, MEAN_IT = 3, 4  # final SDF mean filter (3-voxel box, 4 passes ~ 1 mm Gaussian): residual dips over closed seams
 OPEN_R = 3.0           # convex edges >= 3.0 mm (brief: >= 2.1, bowl rim 3)
+BOTTOM_R = 0.5         # bottom outer edge (brief decision: 0.5 mm round)
 SKIRT_Z = 6.0
 SKIRT_ROLL = 3.0
 WHEEL_PROUD = 3.0
-BOWL_A, BOWL_B = 6.5, 9.5       # elliptical flat floor: semi-axes across (x) / along (y) the wheel
-BOWL_KX, BOWL_KY = 0.25, 0.12   # wall rise KX ex^2 + KY ey^2, (ex, ey) = radial excess beyond the floor ellipse (mm)
+BOWL_A, BOWL_B = 5.0, 9.5       # elliptical flat floor: semi-axes across (x) / along (y) the wheel
+BOWL_KX, BOWL_KY = 1.2, 0.12    # steep sides (rim ~ x +-10: the key slots run at x +-10.4, SW_R1's socket at 14.65)
+   # wall rise KX ex^2 + KY ey^2, (ex, ey) = radial excess beyond the floor ellipse (mm)
 WELL_BOX_REF = (28.3, 44.4, 11.2, 18.2)   # reference units (ref_skin.py): its wheel, well and small button
 SEAM_REF_Y = 14.75                        # reference centre key seam
 SEAM_HW = 3.2                             # half-width of the seam strip in the fill (mm): covers the seam at x 2.9
@@ -151,22 +153,22 @@ skirted = ("union", filled, ("mesh", "tool_skirt"))
 closed = ("close", skirted, CLOSE_R)
 bowled = ("diff", closed, ("mesh", "tool_bowl"))
 opened = ("open", bowled, OPEN_R)
-smoothed = ("mean", opened, MEAN_W, MEAN_IT)
+# bottom: a slab below z = 0 (the plan envelope + 3 mm, z -10 ... 0) is subtracted, then a BOTTOM_R opening rounds
+# the new bottom edge (every other convex edge is already >= OPEN_R, so this opening leaves them as they are)
+fp_big = foot + 3.0 * (foot - foot.mean(0)) / np.linalg.norm(foot - foot.mean(0), axis=1)[:, None]
+lib.prism_solid("tool_slab", fp_big, -10.0, 0.0)
+# the mean filter runs before the bottom cut, so it cannot round the bottom edge beyond BOTTOM_R
+smoothed = ("open", ("diff", ("mean", opened, MEAN_W, MEAN_IT), ("mesh", "tool_slab")), BOTTOM_R)
 o = lib.sdf_mesh("outer_sdf", smoothed, voxel=VOXEL, band=BAND, coll="work")
 print(f"sdf {time.time() - t0:.0f} s, {len(o.data.polygons)} faces", flush=True)
 
-# ---------------------------------------------------------------- 6. bottom cut at z = 0
-bm = bmesh.new()
-bm.from_mesh(o.data)
-geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-res = bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_inner=True)
-edges = [e for e in bm.edges if e.is_boundary]
-bmesh.ops.holes_fill(bm, edges=edges, sides=0)
-bmesh.ops.triangulate(bm, faces=[f_ for f_ in bm.faces if len(f_.verts) > 3])
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-bm.to_mesh(o.data)
-bm.free()
+# ---------------------------------------------------------------- 6. bottom face exactly on z = 0
+V = lib.verts(o)
+nb0 = int((V[:, 2] < 0.05).sum())
+V[V[:, 2] < 0.05, 2] = 0.0
+o.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
 o.data.update()
+rep["bottom"] = dict(edge_round=BOTTOM_R, verts_snapped_to_z0=nb0)
 lib.remove("outer_clean")                  # else the new object would be named outer_clean.001
 o.name = o.data.name = "outer_clean"
 rep["outer_clean"] = lib.topo(o)
@@ -175,7 +177,7 @@ rep["outer_clean"]["size"] = (vv.max(0) - vv.min(0)).round(3).tolist()
 rep["outer_clean"]["lo"] = vv.min(0).round(3).tolist()
 rep["outer_clean"]["hi"] = vv.max(0).round(3).tolist()
 rep["time_s"] = round(time.time() - t0, 1)
-for n in ("tool_plug", "tool_cap", "tool_noseplug", "tool_skirt", "tool_bowl"):
+for n in ("tool_plug", "tool_cap", "tool_noseplug", "tool_skirt", "tool_bowl", "tool_slab"):
     lib.obj(n).hide_set(True)
 with open(lib.OUT + "/step2_report.json", "w") as fh:
     json.dump(rep, fh, indent=1)

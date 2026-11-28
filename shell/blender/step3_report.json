@@ -1,0 +1,114 @@
+{
+ "silhouettes": [
+  {
+   "view": "top",
+   "iou": 0.9871,
+   "ours_only_mm2": 59.3,
+   "ref_only_mm2": 72.4,
+   "ours_mm2": 10137.4,
+   "ref_mm2": 10150.6,
+   "px_mm": 0.25
+  },
+  {
+   "view": "side",
+   "iou": 0.9786,
+   "ours_only_mm2": 39.4,
+   "ref_only_mm2": 72.2,
+   "ours_mm2": 5132.2,
+   "ref_mm2": 5165.0,
+   "px_mm": 0.25
+  },
+  {
+   "view": "front",
+   "iou": 0.9917,
+   "ours_only_mm2": 22.1,
+   "ref_only_mm2": 8.6,
+   "ours_mm2": 3703.8,
+   "ref_mm2": 3690.4,
+   "px_mm": 0.25
+  }
+ ],
+ "bottom_edge": [
+  {
+   "angle_deg": 0,
+   "inset_at_z0p02": 0.493,
+   "radius_fit": 0.626
+  },
+  {
+   "angle_deg": 30,
+   "inset_at_z0p02": 0.524,
+   "radius_fit": 0.661
+  },
+  {
+   "angle_deg": 60,
+   "inset_at_z0p02": 0.49,
+   "radius_fit": 0.66
+  },
+  {
+   "angle_deg": 90,
+   "inset_at_z0p02": 0.48,
+   "radius_fit": 0.609
+  },
+  {
+   "angle_deg": 120,
+   "inset_at_z0p02": 0.592,
+   "radius_fit": 0.691
+  },
+  {
+   "angle_deg": 150,
+   "inset_at_z0p02": 0.483,
+   "radius_fit": 0.63
+  },
+  {
+   "angle_deg": 180,
+   "inset_at_z0p02": 0.46,
+   "radius_fit": 0.669
+  },
+  {
+   "angle_deg": 210,
+   "inset_at_z0p02": 0.533,
+   "radius_fit": 0.638
+  },
+  {
+   "angle_deg": 240,
+   "inset_at_z0p02": 0.497,
+   "radius_fit": 0.59
+  },
+  {
+   "angle_deg": 270,
+   "inset_at_z0p02": 0.371,
+   "radius_fit": 0.722
+  },
+  {
+   "angle_deg": 300,
+   "inset_at_z0p02": 0.435,
+   "radius_fit": 0.647
+  },
+  {
+   "angle_deg": 330,
+   "inset_at_z0p02": 0.47,
+   "radius_fit": 0.622
+  }
+ ],
+ "bowl_rim_right": {
+  "rim_x": 6.8,
+  "rim_z": 38.09,
+  "min_radius_curvature": 4.09,
+  "radius_fit_2p4mm": 7.02
+ },
+ "bowl_rim_left": {
+  "rim_x": -6.8,
+  "rim_z": 38.18,
+  "min_radius_curvature": 3.86,
+  "radius_fit_2p4mm": 7.33
+ },
+ "deviation_all": {
+  "samples": 60000,
+  "mean_abs": 0.31,
+  "p50": 0.012,
+  "p95": 2.168,
+  "p99": 3.894,
+  "max_out": 4.129,
+  "max_in": 7.352
+ }
+}
