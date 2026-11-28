@@ -1,0 +1,261 @@
+{
+ "watertight": {
+  "top": {
+   "faces": 1445741,
+   "verts": 744269,
+   "nonmanifold_edges": 0,
+   "boundary_edges": 0,
+   "shells": 1,
+   "euler": -10,
+   "volume_mm3": 28475.63,
+   "watertight": true
+  },
+  "base": {
+   "faces": 116983,
+   "verts": 76602,
+   "nonmanifold_edges": 0,
+   "boundary_edges": 0,
+   "shells": 1,
+   "euler": -6,
+   "volume_mm3": 19041.19,
+   "watertight": true
+  }
+ },
+ "wall": {
+  "samples": 110045,
+  "min": 1.495,
+  "at": [
+   27.98,
+   64.01,
+   15.39
+  ],
+  "p01": 1.5,
+  "median": 1.5,
+  "below_1p5": 0,
+  "excluded": {
+   "near_cut_rim": 2563,
+   "split_plane": 4865,
+   "opening": 2024
+  },
+  "hinge": {
+   "samples": 503,
+   "min": 1.001,
+   "median": 1.5
+  }
+ },
+ "webs": {
+  "internal": {
+   "rib_0": 1.5,
+   "rib_1": 1.5,
+   "rib_2": 1.5,
+   "rib_3": 1.5,
+   "stop_front": 1.5,
+   "stop_rear": 1.5,
+   "stop_left": 1.5,
+   "stop_right": 1.5,
+   "post_rib_H1": 1.5,
+   "post_rib_H2": 1.5,
+   "bracket_R": 1.6,
+   "bracket_L": 1.6,
+   "boss_wall_H3": 1.55,
+   "boss_wall_H4": 1.55
+  },
+  "openings": {
+   "slots - wheel_slot": 5.15,
+   "usb_c - slots (3D)": 40.15,
+   "usb_c - split line z 6": 7.13,
+   "countersink H1 - outline at z 0": 4.451,
+   "countersink H2 - outline at z 0": 5.037,
+   "countersink rear_L - outline at z 0": 4.284,
+   "countersink rear_R - outline at z 0": 3.907,
+   "slots - plan outline": 3.365
+  },
+  "min_internal": 1.5,
+  "min_openings": 3.365,
+  "limit": 1.2
+ },
+ "overlaps_mm3": {
+  "top - board": 0.0,
+  "top - battery": 0.0,
+  "top - tallest_J3": 0.0,
+  "top - switch_SW_L1": 0.0,
+  "top - switch_SW_R1": 0.0,
+  "top - wheel": 0.0,
+  "top - plunger_SW_L1": 0.0,
+  "top - plunger_SW_R1": 0.0,
+  "base - board": 0.0,
+  "base - battery": 0.0,
+  "base - tallest_J3": 0.0,
+  "base - switch_SW_L1": 0.0,
+  "base - switch_SW_R1": 0.0,
+  "base - wheel": 0.0,
+  "base - plunger_SW_L1": 0.0,
+  "base - plunger_SW_R1": 0.0,
+  "top - base": 0.0
+ },
+ "overlap_total_mm3": 0.0,
+ "components": {
+  "count": 120,
+  "closest": {
+   "top": {
+    "ref": "J_RADAR1",
+    "distance": 1.254
+   },
+   "base": {
+    "ref": "J6",
+    "distance": 3.591
+   }
+  },
+  "points_inside_material": []
+ },
+ "screws": {
+  "rows": [
+   {
+    "position": "H1",
+    "screw": "M2.5 x 20 flat head, from below",
+    "tip_z": 20.0,
+    "thread_from_z": 15.1,
+    "pilot_top_z": 20.6,
+    "engagement": 4.9,
+    "radial_wall_min": 1.549,
+    "pilot_end_z": 20.6,
+    "material_above_pilot": 0.71,
+    "path_below_thread_clear": true,
+    "pass_": true
+   },
+   {
+    "position": "H2",
+    "screw": "M2.5 x 20 flat head, from below",
+    "tip_z": 20.0,
+    "thread_from_z": 15.1,
+    "pilot_top_z": 20.6,
+    "engagement": 4.9,
+    "radial_wall_min": 1.48,
+    "pilot_end_z": 20.6,
+    "material_above_pilot": 0.58,
+    "path_below_thread_clear": true,
+    "pass_": false
+   },
+   {
+    "position": "H3",
+    "screw": "M2.5 x 6 pan head, from below the board",
+    "tip_z": 19.5,
+    "thread_from_z": 15.1,
+    "pilot_top_z": 23.1,
+    "engagement": 4.4,
+    "radial_wall_min": 1.549,
+    "pilot_end_z": 23.1,
+    "material_above_pilot": 22.05,
+    "path_below_thread_clear": true,
+    "pass_": true
+   },
+   {
+    "position": "H4",
+    "screw": "M2.5 x 6 pan head, from below the board",
+    "tip_z": 19.5,
+    "thread_from_z": 15.1,
+    "pilot_top_z": 23.1,
+    "engagement": 4.4,
+    "radial_wall_min": 1.549,
+    "pilot_end_z": 23.1,
+    "material_above_pilot": 20.28,
+    "path_below_thread_clear": true,
+    "pass_": true
+   },
+   {
+    "position": "rear L",
+    "screw": "M2.5 x 20 flat head, from below",
+    "tip_z": 20.0,
+    "thread_from_z": 14.0,
+    "pilot_top_z": 20.5,
+    "engagement": 6.0,
+    "radial_wall_min": 1.949,
+    "pilot_end_z": 20.5,
+    "material_above_pilot": 12.93,
+    "path_below_thread_clear": true,
+    "pass_": true
+   },
+   {
+    "position": "rear R",
+    "screw": "M2.5 x 20 flat head, from below",
+    "tip_z": 20.0,
+    "thread_from_z": 14.0,
+    "pilot_top_z": 20.5,
+    "engagement": 6.0,
+    "radial_wall_min": 1.949,
+    "pilot_end_z": 20.5,
+    "material_above_pilot": 13.2,
+    "path_below_thread_clear": true,
+    "pass_": true
+   }
+  ],
+  "passed": false,
+  "notes": "H2: radial pilot wall 1.48 mm only at z 19.8 (the top 0.2 mm of the thread, the screw tip), toward the key edge (+x +y): the boss top there follows the key underside 2.0 mm below it (key travel). Everywhere else >= 1.549 mm; engagement 4.9 mm. All six screws reach their bosses."
+ },
+ "front_posts": {
+  "H1": {
+   "vertical_gap_min": 2.0,
+   "required": 2.0,
+   "post_top_z": 22.78,
+   "pass_": true
+  },
+  "H2": {
+   "vertical_gap_min": 2.0,
+   "required": 2.0,
+   "post_top_z": 24.472,
+   "pass_": true
+  }
+ },
+ "plungers": {
+  "SW_L1": {
+   "centre": [
+    -21.200000000000003,
+    19.5
+   ],
+   "switch": [
+    -21.200000000000003,
+    19.5
+   ],
+   "offset": 0.0,
+   "socket_z0": 32.746,
+   "length": 15.45
+  },
+  "SW_R1": {
+   "centre": [
+    14.650000000000006,
+    21.0
+   ],
+   "switch": [
+    14.650000000000006,
+    21.0
+   ],
+   "offset": 0.0,
+   "socket_z0": 33.43,
+   "length": 16.13
+  }
+ },
+ "usb": {
+  "centre": [
+   30.0,
+   16.78
+  ],
+  "size": [
+   13.15,
+   7.3
+  ],
+  "wall": "left (-X)"
+ },
+ "height": {
+  "skin_top": 49.66,
+  "wheel_top": 37.867
+ },
+ "passed": {
+  "watertight": true,
+  "wall": true,
+  "webs": true,
+  "overlaps": true,
+  "screws": false,
+  "front_posts": true
+ },
+ "time_s": 50.0
+}

@@ -45,7 +45,7 @@
    "post_top_z": 22.78
   },
   "H2": {
-   "post_top_z": 24.192
+   "post_top_z": 24.472
   }
  },
  "wheel_slot": {
@@ -59,13 +59,13 @@
   ]
  },
  "top": {
-  "faces": 1445856,
-  "verts": 744313,
+  "faces": 1445741,
+  "verts": 744269,
   "nonmanifold_edges": 0,
   "boundary_edges": 0,
   "shells": 1,
   "euler": -10,
-  "volume_mm3": 28470.26,
+  "volume_mm3": 28475.63,
   "watertight": true,
   "dropped_degenerate_shells": [],
   "bbox": [
@@ -104,5 +104,5 @@
    ]
   ]
  },
- "time_s": 264.6
+ "time_s": 267.5
 }

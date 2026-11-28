@@ -49,6 +49,7 @@ SLOT_REAR_Y = HINGE_Y - GROOVE_R - RELIEF_D / 2 - 0.3     # 7.65
 KEY_X_OUT = 30.0              # outer edge of each key (|x|); the outer slot runs to 30.6
 LIP = K["lip"]                # 4.0: fixed skin between the front slot and the plan outline
 CORNER_R = 2.0
+KEEPOUT_MARGIN = 0.3          # beyond the slot only fixed skin, which does not move: a small margin is enough
 WEB = 1.5
 SOLVER = "MANIFOLD"
 rep = {}
@@ -391,7 +392,7 @@ H = I["holes"]
 
 
 def keepout(name, cx, cy, sign):
-    """Region under a key (key polygon + slot + 1 mm) from KEY_CLR below the key underside up: fixed features are cut
+    """Region under a key (key polygon + slot + KEEPOUT_MARGIN) from KEY_CLR below the key underside up: fixed features are cut
     back to it. Local height-field solid around (cx, cy)."""
     poly = KEYS["R" if sign > 0 else "L"]["poly"]
     xs = np.arange(cx - 10, cx + 10, 0.4)
@@ -404,7 +405,7 @@ def keepout(name, cx, cy, sign):
     q = Qp[:, None, :]
     tt_ = np.clip(((q - A) * AB).sum(2) / L2, 0, 1)
     dd = np.sqrt((((A + tt_[..., None] * AB) - q) ** 2).sum(2)).min(1)
-    region_ = (in_poly(poly, Qp) | (dd < SLOT + 1.0)).reshape(X.shape)
+    region_ = (in_poly(poly, Qp) | (dd < SLOT + KEEPOUT_MARGIN)).reshape(X.shape)
     zi = zmap(z_inner, xs, ys)
     bot = np.where(region_ & np.isfinite(zi), np.nan_to_num(zi) - KEY_CLR, 69.0)
     return lib.heightfield_solid(name, xs, ys, np.full_like(bot, 70.0), bot)

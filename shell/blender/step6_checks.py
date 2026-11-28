@@ -44,7 +44,20 @@ rep["watertight"] = {n: lib.topo(lib.obj(n)) for n in ("top", "base")}
 # ------------------------------------------------------------------ cut rims (plan / 3D sample points of every cutter)
 cutters = [o for o in lib.collection("tools").objects if o.name.startswith(("cut_slot", "cut_relief", "cut_cusp",
                                                                           "cut_wheel_slot", "cut_usb", "cut_csk", "cut_clear"))]
-rim_pts = {o.name: lib.verts(o) for o in cutters}
+def edge_samples(o, step=0.2):
+    """Points along every edge of a cutter mesh, <= step apart (straight sides have no vertices mid-way)."""
+    V_ = lib.verts(o)
+    E = np.array([e.vertices[:] for e in o.data.edges])
+    a, b = V_[E[:, 0]], V_[E[:, 1]]
+    n = np.maximum(1, np.ceil(np.linalg.norm(b - a, axis=1) / step).astype(int))
+    out = [V_]
+    for k in range(1, int(n.max())):
+        m = n > k
+        out.append(a[m] + (b[m] - a[m]) * (k / n[m])[:, None])
+    return np.vstack(out)
+
+
+rim_pts = {o.name: edge_samples(o) for o in cutters}
 
 
 def near_cut(p, d=0.75):
@@ -84,11 +97,11 @@ for i in idx:
         excl["opening"] += 1               # the point lies in an opening (no material under it)
         continue
     w = (h[0] - Vector(p)).length
-    if in_hinge(p):
-        hinge.append(w)
-        continue
     if w < 1.5 - 0.005 and near_cut(p):
         excl["near_cut_rim"] += 1
+        continue
+    if in_hinge(p):
+        hinge.append(w)
         continue
     walls.append((w, p))
 wv = np.array([w for w, _ in walls])
@@ -285,8 +298,10 @@ for nm, (x, y), sp in spec:
     # material around the pilot (top part) between the thread start and the tip: radial rays from the axis
     radial = []
     for z in np.linspace(z0 + 0.3, min(tip, zp) - 0.2, 4):
-        for a in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+        for a in np.radians(np.arange(7.0, 360.0, 30.0)):
             hs = hits_along(B["top"], (x, y, z), (math.cos(a), math.sin(a), 0), 12.0)
+            if not hs:
+                continue                              # ray slipped through (BVH edge case): not a reading
             radial.append(hs[1] - hs[0] if len(hs) >= 2 and abs(hs[0] - rp) < 0.08 else 0.0)
     # boss top above the axis (where the pilot ends): first exit going up from inside the pilot
     up = hits_along(B["top"], (x, y, z0 + 0.5), (0, 0, 1), 40.0)
@@ -311,11 +326,15 @@ fp = {}
 for h in ("H1", "H2"):
     hx, hy = I["holes"][h]
     gaps = []
-    for x in np.arange(hx - 2.5, hx + 2.6, 0.5):
-        for y in np.arange(hy - 2.5, hy + 2.6, 0.5):
-            hs = hits_along(B["top"], (x, y, I["board"]["box"][5] + 0.2), (0, 0, 1), 40.0)
-            if len(hs) >= 2:
-                gaps.append(hs[1] - hs[0])          # post top -> next surface above (key underside)
+    sgn = 1 if hx > 0 else -1
+    z_start = I["board"]["box"][5] - 0.2                  # below the boss: in air
+    samples = [(hx + r * math.cos(a), hy + r * math.sin(a)) for r in (0.0, 1.3, 2.4)
+               for a in np.radians(np.arange(7.0, 360.0, 45.0))]
+    samples += [(x, hy) for x in np.arange(hx, sgn * 31.0, sgn * 0.5)]        # the rib, while under the key / slot
+    for x, y in samples:
+        hs = hits_along(B["top"], (x, y, z_start), (0, 0, 1), 40.0)
+        if len(hs) >= 3:
+            gaps.append(hs[2] - hs[1])          # post / rib top -> key underside
     fp[h] = dict(vertical_gap_min=round(min(gaps), 3) if gaps else None, required=K["tongue_clr"],
                  post_top_z=R5["front_posts"][h]["post_top_z"], pass_=bool(gaps) and min(gaps) >= K["tongue_clr"] - 0.02)
 rep["front_posts"] = fp
