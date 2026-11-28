@@ -1,0 +1,232 @@
+{
+ "outer_dec": {
+  "faces": 800000,
+  "verts": 400002,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "shells": 1,
+  "euler": 2,
+  "volume_mm3": 335593.8,
+  "watertight": true,
+  "deviation_from_clean": {
+   "samples": 40000,
+   "mean_abs": 0.0,
+   "p50": 0.0,
+   "p95": 0.0,
+   "p99": 0.0,
+   "max_out": 0.002,
+   "max_in": 0.001
+  }
+ },
+ "wall": {
+  "faces": 1563694,
+  "verts": 785984,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "shells": 1,
+  "euler": 2,
+  "volume_mm3": 29351.43,
+  "watertight": true
+ },
+ "floor": {
+  "faces": 38022,
+  "verts": 19013,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "shells": 1,
+  "euler": 2,
+  "volume_mm3": 14450.12,
+  "watertight": true
+ },
+ "webs_built": {
+  "rib_0": {
+   "box": [
+    -28.0,
+    28.0,
+    -40.75,
+    -39.25,
+    1.0,
+    3.5
+   ],
+   "thickness": 1.5
+  },
+  "rib_1": {
+   "box": [
+    -28.0,
+    28.0,
+    -15.75,
+    -14.25,
+    1.0,
+    3.5
+   ],
+   "thickness": 1.5
+  },
+  "rib_2": {
+   "box": [
+    -28.0,
+    28.0,
+    9.25,
+    10.75,
+    1.0,
+    3.5
+   ],
+   "thickness": 1.5
+  },
+  "rib_3": {
+   "box": [
+    -28.0,
+    28.0,
+    34.25,
+    35.75,
+    1.0,
+    3.5
+   ],
+   "thickness": 1.5
+  },
+  "stop_front": {
+   "box": [
+    -10,
+    10,
+    44.3,
+    45.8,
+    1.0,
+    6.0
+   ],
+   "thickness": 1.5
+  },
+  "stop_rear": {
+   "box": [
+    -10,
+    10,
+    -49.2,
+    -47.7,
+    1.0,
+    6.0
+   ],
+   "thickness": 1.5
+  },
+  "stop_left": {
+   "box": [
+    -32.5,
+    -31.0,
+    -10,
+    10,
+    1.0,
+    6.0
+   ],
+   "thickness": 1.5
+  },
+  "stop_right": {
+   "box": [
+    31.0,
+    32.5,
+    -10,
+    10,
+    1.0,
+    6.0
+   ],
+   "thickness": 1.5
+  }
+ },
+ "boolean_solver": "MANIFOLD",
+ "shell_solid": {
+  "faces": 1581595,
+  "verts": 802220,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "shells": 2,
+  "euler": 4,
+  "volume_mm3": 44570.85,
+  "watertight": true
+ },
+ "wall_check": {
+  "along_normal": {
+   "samples": 384794,
+   "min": 1.5,
+   "at": [
+    38.62,
+    -37.56,
+    9.22
+   ],
+   "p01": 1.5,
+   "median": 1.5,
+   "below_1p5": 0,
+   "below_1p45": 0
+  },
+  "nearest_inner_to_outer": {
+   "samples": 384794,
+   "min": 1.497,
+   "at": [
+    -0.23,
+    70.41,
+    8.79
+   ],
+   "p01": 1.5,
+   "median": 1.5,
+   "below_1p5": 0
+  },
+  "floor": {
+   "samples": 2307,
+   "min": 1.5,
+   "max": 1.5
+  }
+ },
+ "web_check": {
+  "thickness": {
+   "rib_0": 1.5,
+   "rib_1": 1.5,
+   "rib_2": 1.5,
+   "rib_3": 1.5,
+   "stop_front": 1.5,
+   "stop_rear": 1.5,
+   "stop_left": 1.5,
+   "stop_right": 1.5
+  },
+  "min": 1.5,
+  "limit": 1.2
+ },
+ "clearance": {
+  "battery": {
+   "min_clearance": 0.0,
+   "at": [
+    -28.0,
+    -40.7,
+    3.5
+   ],
+   "points_in_material": 456,
+   "samples": 13230
+  },
+  "board": {
+   "min_clearance": 3.844,
+   "at": [
+    -27.52,
+    51.02,
+    15.1
+   ],
+   "points_in_material": 0,
+   "samples": 8172
+  },
+  "tallest_J3": {
+   "min_clearance": 2.978,
+   "at": [
+    -15.27,
+    43.37,
+    23.64
+   ],
+   "points_in_material": 0,
+   "samples": 416
+  }
+ },
+ "time_s": 141.2,
+ "overlap": {
+  "int_battery": {
+   "overlap_mm3": 0.0
+  },
+  "int_board": {
+   "overlap_mm3": 0.0
+  },
+  "int_J3": {
+   "overlap_mm3": 0.0
+  }
+ }
+}
